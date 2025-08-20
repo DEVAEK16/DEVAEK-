@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب خدمة تطوير - حلول برمجية متكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --secondary-color: #007bff;
+            --dark-color: #121212;
+            --darker-color: #0a0a0a;
+            --light-color: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .code-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            overflow: hidden;
+        }
+
+        .code-line {
+            position: absolute;
+            color: rgba(0, 255, 136, 0.7);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(18, 18, 18, 0.9);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--light-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            right: -100%;
+            width: 80%;
+            height: calc(100vh - 80px);
+            background-color: var(--darker-color);
+            z-index: 999;
+            transition: var(--transition);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-left: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--primary-color);
+            padding-right: 15px;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.7)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rotating-circle {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+
+        .rotating-image {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            transform-origin: 200px;
+            left: 50%;
+            top: 50%;
+            margin-left: -50px;
+            margin-top: -50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--primary-color);
+        }
+
+        .rotating-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .center-image {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            border: 3px solid var(--primary-color);
+            z-index: 2;
+            animation: rotate-center 20s linear infinite;
+        }
+
+        .center-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-center {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .services {
+            padding: 100px 10%;
+            background-color: var(--darker-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+            color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .service-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            gap: 10px;
+        }
+
+        .stats {
+            padding: 80px 10%;
+            background-color: var(--dark-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .order-form {
+            padding: 100px 10%;
+            background-color: var(--darker-color);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .form-title p {
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--light-color);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .budget-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .budget-currency {
+            display: flex;
+            gap: 10px;
+        }
+
+        .budget-currency label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .budget-slider {
+            width: 100%;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .budget-slider.active {
+            display: block;
+        }
+
+        .budget-value {
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .contact-info {
+            padding: 80px 10%;
+            background-color: var(--dark-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--primary-color);
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            gap: 10px;
+        }
+
+        .newsletter {
+            padding: 60px 10%;
+            background-color: var(--darker-color);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            color: var(--light-color);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+        }
+
+        .newsletter-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .footer {
+            background-color: #000;
+            padding: 60px 10% 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--light-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* أنيميشن النجاح */
+        .success-animation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 5;
+            stroke: #00ff88;
+            stroke-miterlimit: 10;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 5;
+            stroke-miterlimit: 10;
+            stroke: #00ff88;
+            fill: none;
+            animation: stroke .6s cubic-bezier(0.650, 0.000, 0.450, 1.000) forwards;
+        }
+
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke .3s cubic-bezier(0.650, 0.000, 0.450, 1.000) .8s forwards;
+        }
+
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes scale {
+            0%, 100% {
+                transform: none;
+            }
+            50% {
+                transform: scale3d(1.1, 1.1, 1);
+            }
+        }
+
+        @keyframes fill {
+            100% {
+                box-shadow: inset 0px 0px 0px 40px #00ff88;
+            }
+        }
+
+        /* نافذة التأكيد */
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .confirmation-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirmation-content {
+            background-color: var(--darker-color);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-50px);
+            transition: transform 0.5s ease;
+        }
+
+        .confirmation-modal.active .confirmation-content {
+            transform: translateY(0);
+        }
+
+        .confirmation-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .confirmation-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .confirmation-btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .confirmation-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        @media (max-width: 1200px) {
+            .hero-image {
+                width: 400px;
+                height: 400px;
+            }
+
+            .rotating-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .rotating-image {
+                width: 80px;
+                height: 80px;
+                transform-origin: 150px;
+                margin-left: -40px;
+                margin-top: -40px;
+            }
+
+            .center-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 120px;
+                padding-bottom: 80px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+
+            .hero-image {
+                position: relative;
+                right: auto;
+                margin: 0 auto;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+                width: 100%;
+            }
+
+            .newsletter-input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .section-title p {
+                font-size: 16px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+
+            .rotating-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .rotating-image {
+                width: 70px;
+                height: 70px;
+                transform-origin: 125px;
+                margin-left: -35px;
+                margin-top: -35px;
+            }
+
+            .center-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .confirmation-content {
+                padding: 30px 20px;
+            }
+
+            .confirmation-content h3 {
+                font-size: 20px;
+            }
+
+            .confirmation-content p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .checkmark {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="code-background" id="codeBackground"></div>
+
+    <!-- نافذة التأكيد -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="success-animation">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <h3 id="modalTitle">تم الإرسال بنجاح!</h3>
+            <p id="modalMessage">سيتم التواصل معك قريباً من قبل فريق DEVAEK</p>
+            <button class="confirmation-btn" id="modalCloseBtn">موافق</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="#" class="logo">Dev<span>Solutions</span></a>
+        <div class="nav-links">
+            <a href="#services">الخدمات</a>
+            <a href="#stats">الإحصائيات</a>
+            <a href="#order">طلب خدمة</a>
+            <a href="#contact">اتصل بنا</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#services">الخدمات</a>
+            <a href="#stats">الإحصائيات</a>
+            <a href="#order">طلب خدمة</a>
+            <a href="#contact">اتصل بنا</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>احصل على <span>تطبيق أو موقع ويب</span> مخصص لعملك</h1>
+            <p>نحن نقدم حلول برمجية متكاملة تساعد عملك على النمو والوصول إلى عملاء جدد. فريقنا من المطورين المحترفين جاهز لتحويل أفكارك إلى واقع.</p>
+            <div class="cta-buttons">
+                <a href="#order" class="btn btn-primary">اطلب خدمة الآن</a>
+                <a href="#services" class="btn btn-secondary">استكشف الخدمات</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="rotating-circle">
+                <div class="rotating-image" style="transform: rotate(0deg) translate(200px) rotate(0deg);">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="مشروع 1">
+                </div>
+                <div class="rotating-image" style="transform: rotate(60deg) translate(200px) rotate(-60deg);">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="مشروع 2">
+                </div>
+                <div class="rotating-image" style="transform: rotate(120deg) translate(200px) rotate(-120deg);">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مشروع 3">
+                </div>
+                <div class="rotating-image" style="transform: rotate(180deg) translate(200px) rotate(-180deg);">
+                    <img src="https://images.unsplash.com/photo-1581093057305-3ec4d0a4d8a7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مشروع 4">
+                </div>
+                <div class="rotating-image" style="transform: rotate(240deg) translate(200px) rotate(-240deg);">
+                    <img src="https://images.unsplash.com/photo-1581093057305-3ec4d0a4d8a7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مشروع 5">
+                </div>
+                <div class="rotating-image" style="transform: rotate(300deg) translate(200px) rotate(-300deg);">
+                    <img src="https://images.unsplash.com/photo-1581093057305-3ec4d0a4d8a7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مشروع 6">
+                </div>
+            </div>
+            <div class="center-image">
+                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="صورة مركزية">
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title fade-in">
+            <h2>خدماتنا المتكاملة</h2>
+            <p>نقدم مجموعة واسعة من الخدمات البرمجية التي تلبي جميع احتياجات عملك الرقمية</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fab fa-android"></i>
+                </div>
+                <h3>تطبيقات أندرويد</h3>
+                <p>تصميم وتطوير تطبيقات أندرويد مخصصة لتناسب احتياجات عملك مع واجهة مستخدم جذابة وسهلة الاستخدام.</p>
+                <a href="#order" class="service-link">
+                    اطلب الآن
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>مواقع إلكترونية</h3>
+                <p>إنشاء مواقع ويب متكاملة وسريعة الاستجابة تعمل على جميع الأجهزة وتواكب أحدث تقنيات الويب.</p>
+                <a href="#order" class="service-link">
+                    اطلب الآن
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>متاجر إلكترونية</h3>
+                <p>بناء متاجر إلكترونية متكاملة مع أنظمة دفع آمنة وإدارة مخزون وعملاء لزيادة مبيعاتك.</p>
+                <a href="#order" class="service-link">
+                    اطلب الآن
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="section-title fade-in">
+            <h2>أرقامنا تتحدث عنا</h2>
+            <p>نفتخر بما حققناه من نجاحات مع عملائنا الكرام</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number" id="projectsCount">150+</div>
+                <div class="stat-label">مشروع مكتمل</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" id="clientsCount">80+</div>
+                <div class="stat-label">عميل راضٍ</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" id="experienceCount">5+</div>
+                <div class="stat-label">سنوات خبرة</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" id="supportCount">24/7</div>
+                <div class="stat-label">دعم فني</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-form" id="order">
+        <div class="form-container fade-in">
+            <div class="form-title">
+                <h2>طلب خدمة جديدة</h2>
+                <p>املأ النموذج التالي وسنتصل بك في أقرب وقت لمناقشة تفاصيل مشروعك</p>
+            </div>
+            <form id="serviceOrderForm">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceType">نوع الخدمة</label>
+                        <select id="serviceType" class="form-control" required>
+                            <option value="">اختر نوع الخدمة</option>
+                            <option value="android">تطبيق أندرويد</option>
+                            <option value="website">موقع إلكتروني</option>
+                            <option value="ecommerce">متجر إلكتروني</option>
+                            <option value="other">خدمة أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeframe">المدة الزمنية المتوقعة</label>
+                        <select id="timeframe" class="form-control" required>
+                            <option value="">اختر المدة</option>
+                            <option value="1-2">1-2 أسابيع</option>
+                            <option value="2-4">2-4 أسابيع</option>
+                            <option value="1-2">1-2 أشهر</option>
+                            <option value="2+">أكثر من شهرين</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الميزانية المتوقعة</label>
+                    <div class="budget-container">
+                        <div class="budget-currency">
+                            <label>
+                                <input type="radio" name="currency" value="dzd" checked> دج
+                            </label>
+                            <label>
+                                <input type="radio" name="currency" value="usd"> دولار
+                            </label>
+                        </div>
+                    </div>
+                    <input type="range" id="budget-dzd" class="budget-slider active" min="1000" max="1000000" step="1000" value="50000">
+                    <input type="range" id="budget-usd" class="budget-slider" min="5" max="10000" step="5" value="500">
+                    <div class="budget-value" id="budgetValue">50000 دج</div>
+                </div>
+                <div class="form-group">
+                    <label for="description">وصف المشروع</label>
+                    <textarea id="description" class="form-control" required></textarea>
+                </div>
+                <!-- الحقول الإضافية -->
+                <div id="additionalFields"></div>
+                <button type="submit" class="submit-btn">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="contact-info" id="contact">
+        <div class="section-title fade-in">
+            <h2>تواصل معنا</h2>
+            <p>يمكنك التواصل معنا عبر أي من الطرق التالية</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>الهاتف</h3>
+                <p id="phoneContact">+213 XXX XX XX XX</p>
+                <a href="tel:+213XXXXXXXXX" class="contact-link">
+                    اتصل بنا
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>البريد الإلكتروني</h3>
+                <p id="emailContact">info@example.com</p>
+                <a href="mailto:info@example.com" class="contact-link">
+                    راسلنا
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-telegram"></i>
+                </div>
+                <h3>تيليجرام</h3>
+                <p id="telegramContact">@username</p>
+                <a href="https://t.me/username" target="_blank" class="contact-link">
+                    تواصل معنا
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>إنستغرام</h3>
+                <p id="instagramContact">@username</p>
+                <a href="https://instagram.com/username" target="_blank" class="contact-link">
+                    تابعنا
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="section-title fade-in">
+            <h2>النشرة البريدية</h2>
+            <p>اشترك في نشرتنا البريدية ليصلك كل جديد</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="بريدك الإلكتروني" required>
+            <button type="submit" class="newsletter-btn">اشتراك</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <a href="#" class="footer-logo">Dev<span>Solutions</span></a>
+        <div class="footer-links">
+            <a href="#services">الخدمات</a>
+            <a href="#stats">الإحصائيات</a>
+            <a href="#order">طلب خدمة</a>
+            <a href="#contact">اتصل بنا</a>
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">الشروط والأحكام</a>
+        </div>
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+        </div>
+        <p class="copyright">جميع الحقوق محفوظة &copy; <span id="currentYear"></span> DevSolutions</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
+        import { getDatabase, ref, onValue, update, push } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBgjkS069fH_MoMY71fMmas6mEAcTVrfZo",
+            authDomain: "abdek-34f80.firebaseapp.com",
+            databaseURL: "https://abdek-34f80-default-rtdb.firebaseio.com",
+            projectId: "abdek-34f80",
+            storageBucket: "abdek-34f80.appspot.com",
+            messagingSenderId: "322150463094",
+            appId: "1:322150463094:web:295f8a9eacd381793f5157"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const siteDataRef = ref(database, 'siteData');
+        const ordersRef = ref(database, 'orders');
+        const newsletterRef = ref(database, 'newsletter');
+
+        // عناصر نافذة التأكيد
+        const confirmationModal = document.getElementById('confirmationModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        // إغلاق نافذة التأكيد
+        modalCloseBtn.addEventListener('click', () => {
+            confirmationModal.classList.remove('active');
+        });
+
+        // إغلاق النافذة عند النقر خارجها
+        confirmationModal.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) {
+                confirmationModal.classList.remove('active');
+            }
+        });
+
+        onValue(siteDataRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                updateSiteContent(data);
+            }
+        });
+
+        function updateSiteContent(data) {
+            if (data.header) {
+                document.querySelector('.logo').innerHTML = `${data.header.logoText || 'Dev'}<span>${data.header.logoSpanText || 'Solutions'}</span>`;
+                document.querySelector('.footer-logo').innerHTML = `${data.header.logoText || 'Dev'}<span>${data.header.logoSpanText || 'Solutions'}</span>`;
+                
+                const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+                if (data.header.navLinks) {
+                    data.header.navLinks.forEach((link, index) => {
+                        if (navLinks[index]) {
+                            navLinks[index].textContent = link.text;
+                            navLinks[index].href = link.href;
+                        }
+                    });
+                }
+            }
+
+            if (data.hero) {
+                if (data.hero.title) document.querySelector('.hero h1').innerHTML = data.hero.title;
+                if (data.hero.subtitle) document.querySelector('.hero p').textContent = data.hero.subtitle;
+                if (data.hero.primaryBtn) document.querySelector('.btn-primary').textContent = data.hero.primaryBtn;
+                if (data.hero.secondaryBtn) document.querySelector('.btn-secondary').textContent = data.hero.secondaryBtn;
+                
+                if (data.hero.backgroundImage) {
+                    document.querySelector('.hero').style.backgroundImage = `linear-gradient(to bottom, rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.7)), url(${data.hero.backgroundImage})`;
+                }
+                
+                const rotatingImages = document.querySelectorAll('.rotating-image img');
+                if (data.hero.rotatingImages) {
+                    data.hero.rotatingImages.forEach((img, index) => {
+                        if (rotatingImages[index]) {
+                            rotatingImages[index].src = img;
+                        }
+                    });
+                }
+
+                // تحديث الصورة المركزية
+                if (data.hero.centerImage) {
+                    document.querySelector('.center-image img').src = data.hero.centerImage;
+                }
+            }
+
+            if (data.services) {
+                if (data.services.title) document.querySelector('.services .section-title h2').textContent = data.services.title;
+                if (data.services.subtitle) document.querySelector('.services .section-title p').textContent = data.services.subtitle;
+                
+                const serviceCards = document.querySelectorAll('.service-card');
+                if (data.services.cards) {
+                    data.services.cards.forEach((card, index) => {
+                        if (serviceCards[index]) {
+                            if (card.iconClass) serviceCards[index].querySelector('.service-icon i').className = card.iconClass;
+                            if (card.title) serviceCards[index].querySelector('h3').textContent = card.title;
+                            if (card.description) serviceCards[index].querySelector('p').textContent = card.description;
+                            if (card.btnText) serviceCards[index].querySelector('.service-link').innerHTML = `${card.btnText} <i class="fas fa-arrow-left"></i>`;
+                        }
+                    });
+                }
+            }
+
+            if (data.stats) {
+                if (data.stats.title) document.querySelector('.stats .section-title h2').textContent = data.stats.title;
+                if (data.stats.subtitle) document.querySelector('.stats .section-title p').textContent = data.stats.subtitle;
+                
+                const statItems = document.querySelectorAll('.stat-item');
+                if (data.stats.items) {
+                    data.stats.items.forEach((item, index) => {
+                        if (statItems[index]) {
+                            if (item.value) statItems[index].querySelector('.stat-number').textContent = item.value;
+                            if (item.label) statItems[index].querySelector('.stat-label').textContent = item.label;
+                        }
+                    });
+                }
+            }
+
+            if (data.form) {
+                if (data.form.title) document.querySelector('.order-form .form-title h2').textContent = data.form.title;
+                if (data.form.subtitle) document.querySelector('.order-form .form-title p').textContent = data.form.subtitle;
+                
+                const select = document.getElementById('serviceType');
+                if (data.form.serviceOptions) {
+                    select.innerHTML = '<option value="">اختر نوع الخدمة</option>';
+                    data.form.serviceOptions.forEach(option => {
+                        const opt = document.createElement('option');
+                        opt.value = option.value;
+                        opt.textContent = option.text;
+                        select.appendChild(opt);
+                    });
+                }
+                
+                const timeframe = document.getElementById('timeframe');
+                if (data.form.timeframeOptions) {
+                    timeframe.innerHTML = '<option value="">اختر المدة</option>';
+                    data.form.timeframeOptions.forEach(option => {
+                        const opt = document.createElement('option');
+                        opt.value = option.value;
+                        opt.textContent = option.text;
+                        timeframe.appendChild(opt);
+                    });
+                }
+
+                // تحديث الحقول الإضافية
+                const additionalFieldsContainer = document.getElementById('additionalFields');
+                additionalFieldsContainer.innerHTML = '';
+                
+                if (data.form.additionalFields) {
+                    data.form.additionalFields.forEach(field => {
+                        const fieldDiv = document.createElement('div');
+                        fieldDiv.className = 'form-group';
+                        
+                        let fieldHtml = `<label for="${field.id}">${field.label}</label>`;
+                        
+                        if (field.type === 'textarea') {
+                            fieldHtml += `<textarea id="${field.id}" class="form-control" ${field.required ? 'required' : ''}></textarea>`;
+                        } else if (field.type === 'select') {
+                            fieldHtml += `<select id="${field.id}" class="form-control" ${field.required ? 'required' : ''}>`;
+                            fieldHtml += `<option value="">اختر ${field.label}</option>`;
+                            if (field.options) {
+                                field.options.forEach(option => {
+                                    fieldHtml += `<option value="${option.value}">${option.text}</option>`;
+                                });
+                            }
+                            fieldHtml += `</select>`;
+                        } else {
+                            fieldHtml += `<input type="${field.type}" id="${field.id}" class="form-control" ${field.required ? 'required' : ''}>`;
+                        }
+                        
+                        fieldDiv.innerHTML = fieldHtml;
+                        additionalFieldsContainer.appendChild(fieldDiv);
+                    });
+                }
+            }
+
+            if (data.contact) {
+                if (data.contact.phone) {
+                    document.getElementById('phoneContact').textContent = data.contact.phone;
+                    document.querySelector('.contact-info a[href^="tel:"]').href = `tel:${data.contact.phone}`;
+                }
+                if (data.contact.email) {
+                    document.getElementById('emailContact').textContent = data.contact.email;
+                    document.querySelector('.contact-info a[href^="mailto:"]').href = `mailto:${data.contact.email}`;
+                }
+                if (data.contact.telegram) {
+                    document.getElementById('telegramContact').textContent = data.contact.telegram;
+                    document.querySelector('.contact-info a[href*="t.me"]').href = `https://t.me/${data.contact.telegram.replace('@', '')}`;
+                }
+                if (data.contact.instagram) {
+                    document.getElementById('instagramContact').textContent = data.contact.instagram;
+                    document.querySelector('.contact-info a[href*="instagram.com"]').href = `https://instagram.com/${data.contact.instagram.replace('@', '')}`;
+                }
+            }
+
+            if (data.footer) {
+                if (data.footer.links) {
+                    const footerLinks = document.querySelectorAll('.footer-links a');
+                    data.footer.links.forEach((link, index) => {
+                        if (footerLinks[index]) {
+                            footerLinks[index].textContent = link.text;
+                            footerLinks[index].href = link.href;
+                        }
+                    });
+                }
+                
+                if (data.footer.copyright) {
+                    document.querySelector('.copyright').textContent = data.footer.copyright;
+                }
+
+                if (data.footer.social) {
+                    const socialLinks = document.querySelectorAll('.social-links a');
+                    data.footer.social.forEach((social, index) => {
+                        if (socialLinks[index]) {
+                            socialLinks[index].href = social.url;
+                            const icon = socialLinks[index].querySelector('i');
+                            if (icon) {
+                                icon.className = social.icon;
+                            }
+                        }
+                    });
+                }
+            }
+
+            if (data.colors) {
+                document.documentElement.style.setProperty('--primary-color', data.colors.primary || '#00ff88');
+                document.documentElement.style.setProperty('--secondary-color', data.colors.secondary || '#007bff');
+                document.documentElement.style.setProperty('--dark-color', data.colors.dark || '#121212');
+                document.documentElement.style.setProperty('--darker-color', data.colors.darker || '#0a0a0a');
+                document.documentElement.style.setProperty('--light-color', data.colors.light || '#f8f9fa');
+            }
+        }
+
+        document.getElementById('serviceOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currency = document.querySelector('input[name="currency"]:checked').value;
+            const budget = currency === 'dzd' 
+                ? document.getElementById('budget-dzd').value 
+                : document.getElementById('budget-usd').value;
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                serviceType: document.getElementById('serviceType').value,
+                timeframe: document.getElementById('timeframe').value,
+                currency: currency,
+                budget: budget,
+                description: document.getElementById('description').value,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            // جمع الحقول الإضافية
+            const additionalFields = document.querySelectorAll('#additionalFields .form-group');
+            additionalFields.forEach(field => {
+                const input = field.querySelector('input, textarea, select');
+                if (input) {
+                    formData[input.id] = input.value;
+                }
+            });
+            
+            push(ordersRef, formData)
+                .then(() => {
+                    // عرض رسالة النجاح
+                    modalTitle.textContent = 'تم الإرسال بنجاح!';
+                    modalMessage.textContent = 'تم إرسال طلبك بنجاح إلى فريق DEVAEK وسيتم التواصل معك عن قريب';
+                    confirmationModal.classList.add('active');
+                    
+                    // إعادة تعيين النموذج
+                    this.reset();
+                    document.getElementById('budgetValue').textContent = currency === 'dzd' ? '1000 دج' : '5 دولار';
+                    document.getElementById('budget-dzd').value = 1000;
+                    document.getElementById('budget-usd').value = 5;
+                })
+                .catch(error => {
+                    alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
+                });
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            
+            push(newsletterRef, { email, timestamp: new Date().toISOString() })
+                .then(() => {
+                    // عرض رسالة النجاح
+                    modalTitle.textContent = 'تم الاشتراك بنجاح!';
+                    modalMessage.textContent = 'تم اشتراكك بنجاح في النشرة البريدية لـ DEVAEK';
+                    confirmationModal.classList.add('active');
+                    
+                    // إعادة تعيين النموذج
+                    this.reset();
+                })
+                .catch(error => {
+                    alert('حدث خطأ أثناء الاشتراك: ' + error.message);
+                });
+        });
+
+        document.querySelectorAll('input[name="currency"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const dzdSlider = document.getElementById('budget-dzd');
+                const usdSlider = document.getElementById('budget-usd');
+                const budgetValue = document.getElementById('budgetValue');
+                
+                if (this.value === 'dzd') {
+                    dzdSlider.classList.add('active');
+                    usdSlider.classList.remove('active');
+                    budgetValue.textContent = `${dzdSlider.value} دج`;
+                } else {
+                    usdSlider.classList.add('active');
+                    dzdSlider.classList.remove('active');
+                    budgetValue.textContent = `${usdSlider.value} دولار`;
+                }
+            });
+        });
+
+        document.getElementById('budget-dzd').addEventListener('input', function() {
+            document.getElementById('budgetValue').textContent = `${this.value} دج`;
+        });
+
+        document.getElementById('budget-usd').addEventListener('input', function() {
+            document.getElementById('budgetValue').textContent = `${this.value} دولار`;
+        });
+    </script>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        });
+
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+
+        function createCodeBackground() {
+            const container = document.getElementById('codeBackground');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const lines = Math.floor(height / 20);
+            
+            for (let i = 0; i < lines; i++) {
+                const line = document.createElement('div');
+                line.className = 'code-line';
+                line.textContent = generateRandomCode();
+                line.style.top = `${Math.random() * 100}%`;
+                line.style.left = `${Math.random() * 100}%`;
+                line.style.animation = `moveCode ${20 + Math.random() * 30}s linear infinite`;
+                container.appendChild(line);
+            }
+        }
+
+        function generateRandomCode() {
+            const keywords = ['function', 'const', 'let', 'var', 'if', 'else', 'for', 'while', 'return', 'class', 'import', 'export'];
+            const symbols = ['{', '}', '(', ')', '[', ']', ';', '=', '+', '-', '*', '/', '%'];
+            const vars = ['x', 'y', 'i', 'j', 'k', 'count', 'total', 'result', 'data', 'item'];
+            
+            let code = '';
+            const length = 5 + Math.floor(Math.random() * 10);
+            
+            for (let i = 0; i < length; i++) {
+                const type = Math.floor(Math.random() * 3);
+                
+                if (type === 0 && keywords.length > 0) {
+                    code += keywords[Math.floor(Math.random() * keywords.length)] + ' ';
+                } else if (type === 1 && symbols.length > 0) {
+                    code += symbols[Math.floor(Math.random() * symbols.length)] + ' ';
+                } else if (vars.length > 0) {
+                    code += vars[Math.floor(Math.random() * vars.length)] + ' ';
+                }
+            }
+            
+            return code.trim();
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes moveCode {
+                0% { transform: translateX(0) translateY(0); opacity: 0; }
+                10% { opacity: 0.7; }
+                90% { opacity: 0.7; }
+                100% { transform: translateX(${Math.random() > 0.5 ? '-' : ''}${100 + Math.random() * 200}px) translateY(${100 + Math.random() * 200}px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        window.addEventListener('load', createCodeBackground);
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        function checkScroll() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
